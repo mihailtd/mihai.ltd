@@ -146,32 +146,34 @@ export default defineNuxtConfig({
     groups: [{ userAgent: "*", allow: "/" }],
     sitemap: ["https://mihai.ltd/sitemap.xml"],
   },
+  prerender: {
+    crawlLinks: true,
+    routes: ["/", "/blog", "/radar", "/stack", "/contact", "/sitemap.xml"],
+  },
+  routeRules: {
+    // Content-hashed build assets are safe to cache forever — a filename
+    // change invalidates the cache automatically.
+    "/_nuxt/**": {
+      headers: { "Cache-Control": "public, max-age=31536000, immutable" },
+    },
+    "/images/**": {
+      headers: { "Cache-Control": "public, max-age=31536000, immutable" },
+    },
+    // Explicitly prerender blog list, articles, and stack for static Cloudflare Workers serving
+    "/blog": { prerender: true },
+    "/blog/**": { prerender: true },
+    "/stack": { prerender: true },
+    // Backward compatibility redirects for legacy /books URLs
+    "/books": {
+      redirect: { to: "/blog?type=book_summary", statusCode: 301 },
+    },
+    "/books/**": {
+      redirect: { to: "/blog/**", statusCode: 301 },
+    },
+  },
   nitro: {
     prerender: {
       autoSubfolderIndex: false,
-      crawlLinks: true,
-      routes: ["/", "/blog", "/radar", "/stack", "/contact", "/sitemap.xml"],
-    },
-    routeRules: {
-      // Content-hashed build assets are safe to cache forever — a filename
-      // change invalidates the cache automatically.
-      "/_nuxt/**": {
-        headers: { "Cache-Control": "public, max-age=31536000, immutable" },
-      },
-      "/images/**": {
-        headers: { "Cache-Control": "public, max-age=31536000, immutable" },
-      },
-      // Explicitly prerender blog list, articles, and stack for static Cloudflare Workers serving
-      "/blog": { prerender: true },
-      "/blog/**": { prerender: true },
-      "/stack": { prerender: true },
-      // Backward compatibility redirects for legacy /books URLs
-      "/books": {
-        redirect: { to: "/blog?type=book_summary", statusCode: 301 },
-      },
-      "/books/**": {
-        redirect: { to: "/blog/**", statusCode: 301 },
-      },
     },
   },
 });

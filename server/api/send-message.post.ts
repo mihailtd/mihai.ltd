@@ -27,8 +27,8 @@ export default defineEventHandler(async (event) => {
   const requestBody = (await readBody(event)) as unknown;
   if (typeof requestBody !== "object" || requestBody === null) {
     throw createError({
-      statusCode: 400,
-      statusMessage: "Invalid request body",
+      status: 400,
+      statusText: "Invalid request body",
     });
   }
   const body = requestBody as Record<string, unknown>;
@@ -40,13 +40,13 @@ export default defineEventHandler(async (event) => {
     source: field(body.source, 200),
   };
   if (!payload.name || !payload.message || !EMAIL_PATTERN.test(payload.email)) {
-    throw createError({ statusCode: 400, statusMessage: "Invalid fields" });
+    throw createError({ status: 400, statusText: "Invalid fields" });
   }
 
   const turnstileSecret = config.turnstile.secretKey;
   const token = field(body["cf-turnstile-response"], 2048);
   if (!turnstileSecret || !token) {
-    throw createError({ statusCode: 400, statusMessage: "Captcha required" });
+    throw createError({ status: 400, statusText: "Captcha required" });
   }
   const human = await verifyTurnstile(
     turnstileSecret,
@@ -54,7 +54,7 @@ export default defineEventHandler(async (event) => {
     getRequestIP(event, { xForwardedFor: true }),
   ).catch(() => false);
   if (!human) {
-    throw createError({ statusCode: 403, statusMessage: "Captcha failed" });
+    throw createError({ status: 403, statusText: "Captcha failed" });
   }
 
   try {
@@ -71,8 +71,8 @@ export default defineEventHandler(async (event) => {
   } catch (error: unknown) {
     console.error("Error forwarding contact message:", error);
     throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to send message",
+      status: 500,
+      statusText: "Failed to send message",
     });
   }
 });
