@@ -139,9 +139,6 @@ export default defineNuxtConfig({
     name: "Mihai Farcas - Software Architect & Content Creator",
   },
   image: {},
-  sitemap: {
-    sources: ["/api/_sitemap-urls"],
-  },
   robots: {
     groups: [{ userAgent: "*", allow: "/" }],
     sitemap: ["https://mihai.ltd/sitemap.xml"],

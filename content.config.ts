@@ -1,4 +1,6 @@
-import { defineContentConfig, defineCollection, z } from "@nuxt/content";
+import { defineContentConfig, defineCollection } from "@nuxt/content";
+import { defineSitemapSchema } from "@nuxtjs/sitemap/content";
+import { z } from "zod";
 
 export default defineContentConfig({
   collections: {
@@ -10,6 +12,8 @@ export default defineContentConfig({
         tags: z.array(z.string()).default([]),
         type: z.string().default("blog_post"),
         cover_image: z.string().optional(),
+        // lastmod is read from `date`; `sitemap: false` in frontmatter drops a post.
+        sitemap: defineSitemapSchema(),
       }),
     }),
     books: defineCollection({
@@ -29,6 +33,13 @@ export default defineContentConfig({
         publisher: z.string().optional(),
         // The book's own publication date, as opposed to `date` (when read).
         publishedDate: z.string().optional(),
+        // Books are served under /blog/<slug> (see pages/blog/[slug].vue).
+        sitemap: defineSitemapSchema({
+          name: "books",
+          onUrl: (url) => {
+            url.loc = url.loc.replace(/^\/books\//, "/blog/");
+          },
+        }),
       }),
     }),
     radar: defineCollection({
@@ -76,6 +87,13 @@ export default defineContentConfig({
         link: z.string().optional(),
         logoPath: z.string().optional(),
         target: z.string().optional(),
+        // Radar reports are served under /blog/<slug> (see pages/blog/[slug].vue).
+        sitemap: defineSitemapSchema({
+          name: "radar",
+          onUrl: (url) => {
+            url.loc = url.loc.replace(/^\/radar\//, "/blog/");
+          },
+        }),
       }),
     }),
   },
