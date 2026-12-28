@@ -145,6 +145,8 @@ console.log(result);
 
 Because `getTools()` and `executeTool()` work directly for in-page and extension harnesses, you can also exercise your WebMCP tool contracts inside Playwright integration tests rather than relying on fragile UI click scripts alone.
 
+The tools in this article are written by hand for one screen. If your app has dozens of screens, I describe another way in [building generic WebMCP page tools for a React app](https://mihai.ltd/blog/webmcp-generic-page-tools-react-agent/), where the same few tools work on every page.
+
 ## Permissions Policy, iframes, and backend boundaries
 
 Because third-party widgets and embedded frames live inside modern web apps, WebMCP ties tool discovery to the browser's [Permissions Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Permissions_Policy). By default, `registerTool()` works in top-level documents and same-origin frames, while cross-origin iframes fail with `NotAllowedError` unless the parent frame grants access explicitly:

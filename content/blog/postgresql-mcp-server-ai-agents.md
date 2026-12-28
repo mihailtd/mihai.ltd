@@ -121,4 +121,4 @@ If you do want the agent to write, `mutations: true` allows it, but I would star
 - Raw SQL access is hard to limit. Solution: a read-only query tool on a role that only has `SELECT` on the tables it needs.
 - Models can misread business terms such as "overdue". Solution: put the definition in a SQL function and expose it as a tool.
 
-The full list of settings is in the [graphpg guide for AI agents](https://graphpg.com/docs/ai-agents). If you are planning to connect agents to production data, I also do [software architecture audits](https://innovi.pro/services/software-architecture-audit).
+The full list of settings is in the [graphpg guide for AI agents](https://graphpg.com/docs/ai-agents). When the schema is too large to fit in the prompt, the agent also needs a way to find the right part of it, which I cover in [text-to-GraphQL with schema search](https://mihai.ltd/blog/text-to-graphql-schema-search-rag/). If you are planning to connect agents to production data, I also do [software architecture audits](https://innovi.pro/services/software-architecture-audit).

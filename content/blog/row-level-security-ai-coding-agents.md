@@ -251,4 +251,6 @@ Row-Level Security adds the policy conditions to every query on the table. If yo
 - **Reviewers check one short policy instead of fifty controllers.** The policy applies to every query, including the ones written next month.
 - **graphpg sets the session from verified JWT claims on every request.** The same policies apply to GraphQL and REST.
 
+For an example of the same policies limiting an AI agent at runtime, see [one AI assistant for two healthcare portals](https://innovi.pro/blog/one-ai-assistant-two-portals-database-permissions).
+
 To learn more about configuring authentication and session settings in graphpg, explore the [Authentication and RLS Guide](https://graphpg.com/docs/authentication) and the [AI Agents Guide](https://graphpg.com/docs/ai-agents) on the [graphpg documentation website](https://graphpg.com/).
