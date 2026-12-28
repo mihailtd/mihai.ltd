@@ -38,7 +38,7 @@ SELECT * FROM _new;
 
 It looks atomic because it is a single statement, however a statement can't see rows that another session hasn't committed yet. Two requests can both look for `slug-x`, both find nothing and both insert, and the slower one fails with `23505 unique_violation`.
 
-Before version 1.4, graphpg generated this query for `connectOrCreate`. In our [benchmark](https://graphpg.com/docs/postgresql-19), 2–8% of the requests that raced to create the same tag failed.
+In our [benchmark](https://graphpg.com/docs/postgresql-19), 2–8% of the requests that raced to create the same tag failed with this query.
 
 ## How ON CONFLICT DO SELECT fixes it
 
