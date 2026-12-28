@@ -41,7 +41,7 @@
       </li>
       <li>
         <NuxtLink
-          class="rounded-full bg-linear-to-r from-orange-500 via-pink-500 to-purple-600 px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-orange-500/20 transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-orange-500/40 active:scale-95 sm:px-5 sm:py-2 sm:text-sm"
+          class="btn-primary px-4 py-1.5 text-xs sm:px-5 sm:py-1.5 sm:text-sm"
           to="/contact"
           active-class="ring-2 ring-white/80 ring-offset-2 ring-offset-slate-950"
         >

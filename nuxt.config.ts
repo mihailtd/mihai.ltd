@@ -15,6 +15,9 @@ export default defineNuxtConfig({
     "@nuxt/content",
   ],
   css: [
+    "@fontsource-variable/inter/index.css",
+    "@fontsource-variable/source-serif-4/index.css",
+    "@fontsource-variable/inter/wght-italic.css",
     "@/assets/index.css",
     "vue-echarts/style.css",
     "katex/dist/katex.min.css",
@@ -160,6 +163,16 @@ export default defineNuxtConfig({
     "/blog": { prerender: true },
     "/blog/**": { prerender: true },
     "/stack": { prerender: true },
+    "/projects": { prerender: true },
+    // Own products used to have radar reports; they live on /projects now
+    "/blog/retroagile": {
+      prerender: false,
+      redirect: { to: "/projects#retroagile", statusCode: 301 },
+    },
+    "/blog/innovi-care": {
+      prerender: false,
+      redirect: { to: "/projects#innovi-care", statusCode: 301 },
+    },
     // Backward compatibility redirects for legacy /books URLs
     "/books": {
       redirect: { to: "/blog?type=book_summary", statusCode: 301 },

@@ -31,6 +31,11 @@
         aria-label="Mihai Farcas ecosystem"
         class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-300 md:mr-6 md:ml-auto"
       >
+        <NuxtLink
+          to="/projects"
+          class="underline decoration-white/20 underline-offset-4 transition-colors hover:text-yellow-100"
+          >Projects</NuxtLink
+        >
         <a
           href="https://innovi.pro"
           target="_blank"
@@ -80,7 +85,7 @@
             target="_blank"
           >
             <img
-              class="w-8 p-1 text-white"
+              class="w-8 p-1 opacity-60 invert"
               src="/public/images/github-142-svgrepo-com.svg"
               alt="Mihai's GitHub profile"
             />

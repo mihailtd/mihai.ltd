@@ -7,6 +7,8 @@
 
 @theme {
   --color-primary: #090025;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
 }
 
 /*
@@ -14,6 +16,12 @@
   Kept so the site renders exactly as it did on v3.
 */
 @layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
   *,
   ::after,
   ::before,
@@ -34,7 +42,7 @@
 }
 
 html {
-  font-family: "HelveticaNeue";
+  font-family: var(--font-sans);
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
@@ -220,4 +228,186 @@ iframe:focus-within,
 iframe:focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: -3px;
+}
+
+/* ---- Shared interaction details ---- */
+@layer components {
+  /* Soft colour behind the page, so large dark areas don't look flat */
+  .page-glow {
+    background-image:
+      radial-gradient(
+        42rem 34rem at 0% 0%,
+        rgb(37 99 235 / 0.2),
+        transparent 70%
+      ),
+      radial-gradient(
+        38rem 32rem at 100% 12rem,
+        rgb(147 51 234 / 0.16),
+        transparent 70%
+      );
+    background-repeat: no-repeat;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .section-head > a {
+    white-space: nowrap;
+  }
+
+  .section-title {
+    color: var(--color-yellow-100);
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .btn-primary,
+  .btn-cream,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      transform 0.2s ease-out,
+      box-shadow 0.2s ease-out,
+      background-color 0.2s ease-out,
+      filter 0.2s ease-out,
+      border-color 0.2s ease-out;
+  }
+
+  /* Every stop keeps white text readable (4.5:1 or better) */
+  .btn-primary {
+    background-image: linear-gradient(90deg, #c2410c, #db2777 52%, #9333ea);
+    color: #fff;
+  }
+
+  .btn-cream {
+    background-color: var(--color-yellow-100);
+    color: var(--color-slate-950);
+  }
+
+  .btn-outline {
+    border: 1px solid rgb(254 249 195 / 0.45);
+    color: var(--color-yellow-100);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 10px 28px -10px rgb(219 39 119 / 0.7);
+  }
+
+  .btn-cream:hover {
+    background-color: #fff;
+    box-shadow: 0 10px 28px -10px rgb(254 249 195 / 0.55);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-yellow-100);
+    background-color: rgb(254 249 195 / 0.08);
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-cream:hover,
+  .btn-outline:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-cream:active,
+  .btn-outline:active {
+    transform: scale(0.97);
+  }
+
+  .text-link {
+    color: var(--color-blue-300);
+    text-decoration: underline;
+    text-decoration-color: rgb(147 197 253 / 0.45);
+    text-underline-offset: 4px;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s,
+      text-underline-offset 0.2s ease-out;
+  }
+
+  .text-link:hover {
+    color: #fff;
+    text-decoration-color: currentColor;
+    text-underline-offset: 7px;
+  }
+}
+
+/* Filtered lists: new items fade in, the rest glide to their new place */
+.list-move {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.list-enter-active {
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+.list-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+}
+
+.list-leave-active {
+  display: none;
+}
+
+/* Switching between views, form states and dialogs */
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 0.18s ease-out,
+    transform 0.18s ease-out;
+}
+
+.swap-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.swap-leave-to {
+  opacity: 0;
+}
+
+/* Sections rise slightly as they scroll in. Browsers without scroll-driven
+   animations just show them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

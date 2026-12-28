@@ -1,339 +1,225 @@
 <template>
-  <main id="main">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-yellow-100 focus:px-3 focus:py-2 focus:text-black"
-      >Skip to content</a
-    >
-
-    <!-- Hero Header with "Hello." and background image -->
+  <main class="page-glow overflow-x-clip pt-28 pb-24 md:pt-40">
     <section
-      class="hero-bg min-h-[30vh] bg-cover bg-top pt-28 pb-12 md:min-h-[35vh] lg:bg-center"
+      class="mx-auto grid max-w-6xl items-center gap-8 px-5 lg:grid-cols-[1fr_auto] lg:gap-16"
     >
-      <p
-        class="text-center text-9xl font-bold tracking-wide text-yellow-100 md:text-[12em]"
-      >
-        Hello.
-      </p>
-    </section>
-    <section
-      class="grid px-12 py-12 text-yellow-100 md:px-16 lg:grid-cols-3 lg:px-48 xl:px-72"
-    >
-      <div class="col-span-2">
-        <h1 class="text-4xl md:text-5xl">
-          I'm Mihai Farcas<br />
-          — <br />
-          Software Architect
-        </h1>
-        <h2 class="py-12 text-6xl md:text-[8rem] lg:text-[9rem]">
-          Crafting
-          <span
-            class="bg-linear-to-r from-yellow-100 to-blue-900 bg-clip-text font-extrabold tracking-wide text-transparent"
-          >
-            digital
-          </span>
-          experiences that help
-          <span
-            class="bg-linear-to-r from-blue-900 to-yellow-100 bg-clip-text font-extrabold tracking-wide text-transparent"
-            >people.</span
-          >
-        </h2>
-      </div>
-    </section>
-
-    <section
-      class="bg-[#000000] bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-size-[20px_20px] py-12"
-    >
-      <div class="mx-auto max-w-7xl px-5 md:px-12 lg:px-24">
-        <h2 class="pb-2 text-4xl text-yellow-100 md:text-5xl lg:text-6xl">
-          About Me
-        </h2>
-      </div>
-
-      <div
-        class="mx-auto flex max-w-7xl flex-col-reverse items-center justify-center gap-12 px-5 md:flex-row md:px-12 lg:px-24"
-      >
-        <p class="flex-1 text-lg text-gray-300 md:text-xl lg:text-2xl">
-          Experienced
-          <span class="font-extrabold text-yellow-100">
-            software architect
-          </span>
-          specializing in
-          <span class="font-extrabold text-yellow-100">Agentic AI</span>
-          and
-          <span class="font-extrabold text-yellow-100">AI automations</span>.
-          Skilled in NodeJS, VueJS, PostgreSQL, MongoDB, SQL Server, Kubernetes,
-          Docker, LangGraph, and
-          <span class="font-extrabold text-yellow-100">n8n</span>. As a
-          <span class="font-extrabold text-yellow-100"
-            >YouTube content creator</span
-          >
-          at Let's Talk Dev, I share knowledge about software engineering and
-          architecture.
-        </p>
-
-        <div class="group relative shrink-0">
-          <div
-            class="absolute -inset-1 rounded-full bg-linear-to-r from-yellow-100 to-blue-600 opacity-25 blur-xl transition duration-1000 group-hover:opacity-50 group-hover:duration-200"
-          ></div>
-          <img
-            src="/mihai_farcas.webp"
-            alt="Mihai Farcas - Software Architect"
-            fetchpriority="high"
-            width="320"
-            height="320"
-            class="relative size-48 rounded-full border-2 border-white/10 object-cover object-[center_30%] p-2 shadow-2xl transition-all duration-500 group-hover:scale-105 group-hover:border-yellow-100/30 group-hover:shadow-yellow-500/20 md:size-64 lg:size-80"
-          />
-        </div>
-      </div>
-    </section>
-
-    <LearnWorldsTicket />
-
-    <section class="px-5 pb-12">
-      <h2
-        class="px-5 py-12 text-4xl text-yellow-100 md:text-5xl lg:px-24 lg:text-6xl xl:px-36"
-      >
-        My Work & Featured Projects
-      </h2>
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="group relative w-fit lg:order-last">
         <div
-          v-for="project in featuredProjects"
-          :key="project.title"
-          class="group flex items-center justify-center rounded-xl border border-white/5 bg-black/30 p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 hover:shadow-xl hover:shadow-blue-900/20"
+          class="absolute -inset-1 rounded-full bg-linear-to-r from-yellow-100 to-blue-600 opacity-25 blur-xl transition duration-1000 group-hover:opacity-60 group-hover:duration-300"
+        ></div>
+        <img
+          src="/mihai_farcas.webp"
+          alt="Mihai Farcas"
+          fetchpriority="high"
+          width="304"
+          height="304"
+          class="relative size-28 rounded-full border border-white/10 object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:size-76"
+        />
+      </div>
+      <div>
+        <p class="text-lg text-gray-400">Mihai Farcas, software architect</p>
+        <h1
+          class="mt-3 text-[2.6rem] leading-[1.1] font-semibold tracking-tight text-balance text-yellow-100 md:text-6xl"
         >
-          <NuxtImg
-            :src="project.logo"
-            :class="[
-              'h-12 w-20 object-contain transition-transform duration-500',
-              project.logoClass || 'group-hover:scale-110',
-            ]"
-            :alt="`${project.title} logo`"
-          />
-          <div class="flex-1 pl-6">
-            <h3 class="pb-2 text-2xl text-yellow-100">
-              {{ project.title }}
-            </h3>
-            <p class="pb-2 text-sm text-pretty text-gray-300">
-              {{ project.description }}
-            </p>
-            <p class="text-xs text-gray-400">
-              {{ project.tech }}
-            </p>
-            <div class="flex gap-2 pt-2">
-              <a
-                v-for="link in project.links"
-                :key="link.text"
-                :href="link.url"
-                target="_blank"
-                class="text-sm text-blue-300 underline decoration-wavy underline-offset-4 transition-colors duration-300 hover:text-blue-500"
-              >
-                {{ link.text }}
-              </a>
-            </div>
-          </div>
+          I design and build AI agents and the systems behind them.
+        </h1>
+        <p class="mt-5 max-w-[56ch] text-lg text-pretty text-gray-300">
+          I work with PostgreSQL, Kubernetes, LangGraph and n8n, and share what
+          I learn on this blog and on my YouTube channel, Let's Talk Dev.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <NuxtLink to="/contact" class="btn-primary">Work with me</NuxtLink>
+          <NuxtLink to="/blog" class="btn-outline">Read the blog</NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- Companies & Clients Section -->
-    <section class="px-5 pb-12">
-      <h2
-        class="px-5 py-12 text-4xl text-yellow-100 md:text-5xl lg:px-24 lg:text-6xl xl:px-36"
+    <section class="mx-auto mt-20 max-w-6xl px-5">
+      <h2 class="section-title">Companies &amp; clients</h2>
+      <ul
+        class="mt-7 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3 lg:gap-x-10"
       >
-        Companies &amp; Clients
-      </h2>
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <div
+        <li
           v-for="client in clients"
           :key="client.title"
-          class="group flex items-center justify-center rounded-xl border border-white/5 bg-black/30 p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 hover:shadow-xl hover:shadow-blue-900/20"
+          class="rise group flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-5"
         >
           <NuxtImg
             :src="client.logo"
-            class="h-12 w-20 object-contain transition-transform duration-500 group-hover:scale-110"
             :alt="`${client.title} logo`"
+            class="h-12 w-24 shrink-0 object-contain object-left transition-transform duration-500 ease-out group-hover:scale-110 lg:object-center"
           />
-          <div class="flex-1 pl-6">
-            <h3 class="pb-2 text-2xl text-yellow-100">
-              {{ client.title }}
+          <div>
+            <h3 class="text-xl font-semibold text-white">
+              <a
+                v-if="client.links?.[0]"
+                :href="client.links[0].url"
+                target="_blank"
+                rel="noopener"
+                class="text-link"
+                >{{ client.title }}</a
+              >
+              <template v-else>{{ client.title }}</template>
             </h3>
-            <p class="pb-2 text-sm text-gray-300">
+            <p class="mt-1 text-sm text-pretty text-gray-300">
               {{ client.subtitle }}
             </p>
-            <p class="text-xs text-gray-400">
+            <p class="mt-1.5 hidden text-xs text-pretty text-gray-400 sm:block">
               {{ client.tech }}
             </p>
-            <div class="flex gap-2 pt-2">
-              <a
-                v-for="link in client.links"
-                :key="link.text"
-                :href="link.url"
-                target="_blank"
-                class="text-sm text-blue-300 underline decoration-wavy underline-offset-4 transition-colors duration-300 hover:text-blue-500"
-              >
-                {{ link.text }}
-              </a>
-            </div>
           </div>
-        </div>
+        </li>
+      </ul>
+    </section>
+
+    <section v-if="latest?.length" class="mx-auto mt-20 max-w-6xl px-5">
+      <div class="section-head">
+        <h2 class="section-title">Latest articles</h2>
+        <NuxtLink to="/blog" class="text-link">All articles</NuxtLink>
+      </div>
+      <div class="mt-7 grid gap-8 md:grid-cols-3 md:gap-6">
+        <ArticleCard
+          v-for="article in latest"
+          :key="article.to"
+          v-bind="article"
+          class="rise"
+          title-on-cover
+          heading-tag="h3"
+        />
       </div>
     </section>
 
-    <section class="px-5 pb-12">
-      <h2
-        class="py-12 text-4xl text-yellow-100 md:text-5xl lg:px-24 lg:text-6xl xl:px-36"
-      >
-        Technical skills
-      </h2>
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-10"><LearnWorldsTicket /></div>
+
+    <section class="mx-auto mt-20 max-w-6xl px-5">
+      <div class="section-head">
+        <h2 class="section-title">What I'm working on</h2>
+        <NuxtLink to="/projects" class="text-link">Details</NuxtLink>
+      </div>
+      <div class="mt-7 grid gap-4 md:grid-cols-2">
+        <article
+          v-for="project in work"
+          :key="project.name"
+          class="rise group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 ease-out hover:-translate-y-1 hover:border-yellow-100/30 hover:bg-white/[0.06] hover:shadow-xl hover:shadow-blue-900/30 sm:p-6"
+        >
+          <NuxtImg
+            :src="project.logo"
+            alt=""
+            class="h-12 w-14 shrink-0 object-contain transition-transform duration-500 ease-out group-hover:scale-110"
+          />
+          <div>
+            <h3 class="text-2xl font-semibold text-white">
+              {{ project.name }}
+              <span class="ml-1 font-sans text-sm font-normal text-gray-400">{{
+                project.kind
+              }}</span>
+            </h3>
+            <p class="mt-1.5 text-pretty text-gray-300">
+              {{ project.description }}
+            </p>
+            <p class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+              <a
+                v-for="link in project.links"
+                :key="link.url"
+                :href="link.url"
+                target="_blank"
+                :rel="
+                  link.sponsored ? 'sponsored noopener noreferrer' : 'noopener'
+                "
+                class="text-link"
+                >{{ link.text }}</a
+              >
+            </p>
+            <p
+              v-if="project.links.some((link) => link.sponsored)"
+              class="mt-2 text-xs text-gray-400"
+            >
+              The free trial is an affiliate link: I may earn a commission.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-20 max-w-6xl px-5">
+      <div class="section-head">
+        <h2 class="section-title">What I work with</h2>
+        <NuxtLink to="/radar" class="text-link">Tech radar</NuxtLink>
+      </div>
+      <div class="mt-7 divide-y divide-white/10 border-y border-white/10">
         <div
           v-for="group in skillGroups"
           :key="group.title"
-          class="rounded-xl border border-white/10 bg-white/5 p-6 transition-all duration-300 hover:border-yellow-100/30 hover:bg-white/10 hover:shadow-lg hover:shadow-yellow-900/10"
+          class="grid items-center gap-5 py-6 md:grid-cols-[13rem_1fr]"
         >
-          <div class="flex h-fit flex-row items-center pb-6">
-            <NuxtImg
-              class="w-8"
-              :src="group.icon"
-              :alt="`${group.title} icon`"
-              width="32"
-              height="32"
-            />
-            <h3
-              class="pl-6 text-xl font-extrabold text-balance text-yellow-100"
-            >
-              {{ group.title }}
-            </h3>
-          </div>
-          <div class="flex flex-wrap justify-center gap-x-2 gap-y-4">
-            <div
-              v-for="skill in group.skills"
-              :key="skill.name"
-              class="group/icon flex w-20 flex-col items-center gap-1 text-white"
-            >
-              <NuxtImg
-                class="w-12 transition-transform duration-300 group-hover/icon:scale-110"
-                :class="skill.plate ? 'bg-gray-50 p-1' : ''"
-                :src="skill.logo"
-                :alt="`${skill.name} Logo`"
-                width="48"
-                height="48"
-              />
-              <span class="text-center text-sm text-balance">{{
-                skill.name
-              }}</span>
-            </div>
-          </div>
+          <h3 class="text-lg font-semibold text-white">{{ group.title }}</h3>
+          <ul class="flex flex-wrap gap-x-2 gap-y-5">
+            <li v-for="skill in group.skills" :key="skill.name" class="w-19">
+              <component
+                :is="skill.url ? 'a' : 'div'"
+                v-bind="
+                  skill.url
+                    ? { href: skill.url, target: '_blank', rel: 'noopener' }
+                    : {}
+                "
+                class="group flex flex-col items-center gap-2 text-center text-xs text-gray-300 transition-colors hover:text-white"
+              >
+                <NuxtImg
+                  :src="skill.logo"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="size-10 object-contain transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-115"
+                  :class="skill.plate ? 'rounded-md bg-gray-50 p-1' : ''"
+                />
+                <span :class="skill.url ? 'text-link' : ''">{{
+                  skill.name
+                }}</span>
+              </component>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section
-      class="bg-[#000000] bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-size-[20px_20px] px-5 pb-12 lg:px-8 xl:px-12"
-    >
-      <h2
-        class="py-12 text-4xl text-yellow-100 md:text-5xl lg:px-24 lg:text-6xl xl:px-36"
+    <section class="mx-auto mt-20 max-w-6xl px-5">
+      <div class="section-head">
+        <h2 class="section-title">Books that inspired me</h2>
+        <NuxtLink to="/blog?type=book_summary" class="text-link"
+          >All summaries</NuxtLink
+        >
+      </div>
+      <div
+        class="-mx-5 mt-3 flex snap-x gap-5 overflow-x-auto px-5 py-5 sm:justify-between"
       >
-        Books that inspired me
-      </h2>
-      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <div
+        <NuxtLink
           v-for="book in topBooks"
           :key="book.slug"
-          class="group flex items-center justify-center rounded-xl border border-white/5 bg-black/30 p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 hover:shadow-xl hover:shadow-blue-900/20"
+          :to="`/blog/${book.slug}`"
+          class="group shrink-0 snap-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-100"
         >
           <NuxtImg
-            class="w-36 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2"
             :src="book.cover"
-            :alt="`${book.title} by ${book.author} cover image`"
-            width="144"
-            height="216"
+            :alt="`Summary of ${book.title} by ${book.author}`"
+            height="240"
+            class="h-44 w-auto rounded-md shadow-lg shadow-black/40 transition duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-2 group-hover:shadow-2xl group-hover:shadow-blue-900/50 md:h-60"
           />
-          <div class="pl-6">
-            <h3 class="text-3xl text-yellow-100">
-              {{ book.title }}
-            </h3>
-
-            <p class="pt-4 text-gray-400">{{ book.author }}</p>
-
-            <p class="line-clamp-5 pt-4 text-balance text-yellow-100">
-              {{ book.summary }}
-            </p>
-
-            <NuxtLink
-              :to="`/blog/${book.slug}`"
-              class="inline-block pt-2 text-lg text-blue-300 underline decoration-wavy underline-offset-4 transition-all duration-300 hover:text-blue-500 hover:decoration-blue-500"
-            >
-              Summary
-            </NuxtLink>
-          </div>
-        </div>
-        <div
-          class="group flex min-h-52 items-center justify-center rounded-xl border border-white/5 bg-black/30 p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 hover:shadow-xl hover:shadow-blue-900/20"
-        >
-          <NuxtLink
-            to="/blog?type=book_summary"
-            class="text-3xl text-yellow-100 underline decoration-wavy underline-offset-4 transition-all duration-300 hover:text-blue-500 hover:decoration-blue-500"
-          >
-            Explore all book summaries →
-          </NuxtLink>
-        </div>
+        </NuxtLink>
       </div>
     </section>
 
-    <section class="pb-12">
-      <h2
-        class="px-5 py-12 text-center text-4xl text-yellow-100 md:text-5xl lg:px-24 lg:text-6xl xl:px-36"
-      >
-        Links
-      </h2>
-      <div
-        class="mx-auto grid w-fit justify-center gap-x-24 gap-y-8 px-5 md:grid-cols-2 lg:grid-cols-3"
-      >
-        <a target="_blank" href="https://youtube.com/@letstalkdev"
-          ><img
-            class="h-14 w-48"
-            src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"
-            alt="YouTube logo"
-        /></a>
-        <a target="_blank" href="https://dev.to/mihailtd"
-          ><img
-            class="h-14 w-48"
-            src="https://img.shields.io/badge/dev.to-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white"
-            alt="Dev.to logo"
-        /></a>
-        <a target="_blank" href="https://www.linkedin.com/in/mihai-farcas-ltd/"
-          ><img
-            class="h-14 w-48"
-            src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"
-            alt="LinkedIn logo"
-        /></a>
-        <a target="_blank" href="https://github.com/mihailtd"
-          ><img
-            class="h-14 w-48"
-            src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white"
-            alt="GitHub logo"
-        /></a>
+    <section class="mx-auto mt-16 max-w-6xl px-5">
+      <h2 class="section-title">Find me elsewhere</h2>
+      <div class="mt-6 flex flex-wrap gap-3">
         <a
+          v-for="link in profileLinks"
+          :key="link.url"
+          :href="link.url"
           target="_blank"
-          class="flex h-14 w-48 flex-row items-center justify-center bg-gray-950 text-2xl font-bold tracking-widest uppercase"
-          href="https://drive.google.com/file/d/1DoBEPMMXbafSET8aX67J-enLyofGhxjo/view?usp=sharing"
-          ><NuxtImg
-            class="mr-4 w-8"
-            src="/images/pdf-file-svgrepo-com.svg"
-            alt="PDF logo"
-            width="32"
-            height="32"
-          />
-          <span>Resume</span>
-        </a>
-        <a target="_blank" href="https://www.buymeacoffee.com/letstalkdev"
-          ><img
-            class="h-14 w-48"
-            src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-            alt="Buy me a coffee logo"
-        /></a>
+          rel="noopener"
+          :class="link.primary ? 'btn-cream' : 'btn-outline'"
+          >{{ link.text }}</a
+        >
       </div>
     </section>
   </main>
@@ -520,7 +406,7 @@ useHead({
 // Data-driven so a new logo is just one more entry in the right group,
 // instead of copy-pasting markup — the icon grid itself wraps and balances
 // regardless of how many are in a given group.
-type Skill = { name: string; logo: string; plate?: boolean };
+type Skill = { name: string; logo: string; plate?: boolean; url?: string };
 type SkillGroup = { title: string; icon: string; skills: Skill[] };
 
 const skillGroups: SkillGroup[] = [
@@ -528,11 +414,11 @@ const skillGroups: SkillGroup[] = [
     title: "Languages and Frameworks",
     icon: "/images/programming-monitor-svgrepo-com.svg",
     skills: [
-      { name: "JavaScript", logo: "/images/javascript-svgrepo-com.svg" },
       {
         name: "TypeScript",
         logo: "/images/typescript-official-svgrepo-com.svg",
       },
+      { name: "Rust", logo: "/images/tech/rust.svg", plate: true },
       { name: "Python", logo: "/images/python-svgrepo-com.svg" },
       { name: "NodeJS", logo: "/images/nodejs-icon-svgrepo-com.svg" },
       { name: "Bun", logo: "/images/bun-logo.svg" },
@@ -548,6 +434,11 @@ const skillGroups: SkillGroup[] = [
     icon: "/images/database-svgrepo-com.svg",
     skills: [
       { name: "PostgreSQL", logo: "/images/postgresql-svgrepo-com.svg" },
+      {
+        name: "GraphPG",
+        logo: "/images/tech/graphpg.svg",
+        url: "https://graphpg.com",
+      },
       { name: "DuckDB", logo: "/images/DuckDB_icon-darkmode.svg" },
       {
         name: "SQL Server",
@@ -567,6 +458,7 @@ const skillGroups: SkillGroup[] = [
       { name: "Docker", logo: "/images/docker-svgrepo-com.svg" },
       { name: "ArgoCD", logo: "/images/argo-cd.svg" },
       { name: "GitLab CI/CD", logo: "/images/gitlab-svgrepo-com.svg" },
+      { name: "GitHub Actions", logo: "/images/tech/github-actions.svg" },
       { name: "Google Cloud", logo: "/images/google-cloud.svg" },
       { name: "AWS", logo: "/images/aws-light.svg" },
       { name: "Azure", logo: "/images/azure.svg" },
@@ -585,79 +477,91 @@ const skillGroups: SkillGroup[] = [
     title: "Tools and Software",
     icon: "/images/toolbox-svgrepo-com.svg",
     skills: [
-      {
-        name: "Cypress",
-        logo: "/images/cypress-svgrepo-com.svg",
-        plate: true,
-      },
+      { name: "Playwright", logo: "/images/tech/playwright.svg" },
       { name: "Grafana", logo: "/images/grafana-svgrepo-com.svg" },
       { name: "Nextgen Connect", logo: "/images/NXGN.svg", plate: true },
     ],
   },
 ];
 
-const featuredProjects = [
+type WorkItem = {
+  name: string;
+  kind: string;
+  description: string;
+  logo: string;
+  links: { text: string; url: string; sponsored?: boolean }[];
+};
+
+const work: WorkItem[] = [
+  ...Object.values(ownProjects).map((project) => ({
+    name: project.name,
+    kind: project.kind,
+    description: project.description,
+    logo: project.logo,
+    links: [{ text: project.cta, url: project.url }],
+  })),
   {
-    title: "YouTube Content Creator",
+    name: "n8n",
+    kind: "Creator",
     description:
-      "I firmly believe that knowledge grows when shared. On my YouTube channel 'Let's Talk Dev', I produce in-depth tutorials covering Software Development, Architecture, HomeLab, Self-Hosting, DevOps, and Platform Engineering. I take deep dives into the latest technologies and frameworks to help you build robust, scalable systems.",
-    logo: "/images/logo.png",
-    logoClass: "group-hover:rotate-12",
-    tech: "Software architecture, tutorials, development best practices",
-    links: [{ text: "Visit Channel", url: "https://youtube.com/@letstalkdev" }],
-  },
-  {
-    title: "INNOVI PRO",
-    description:
-      "Through INNOVI PRO, I offer specialized consulting in software architecture and the development of Autonomous AI Agents. I help organizations navigate the complexities of modern software design, ensuring their systems are secure, scalable, and ready for the future of AI-driven automation.",
-    logo: "/innovi_pro_logo.png",
-    logoClass: "group-hover:scale-110",
-    tech: "Software Architecture, AI & Automation Solutions, n8n Automation",
-    links: [{ text: "View Services", url: "https://innovi.pro/" }],
-  },
-  {
-    title: "Innovi Care",
-    description:
-      "A multilingual healthcare platform and patient portal built for clinics, physiotherapists, psychologists, nutritionists, and dentists, featuring conflict-free booking and strict consent boundaries.",
-    logo: "/innovi_pro_logo.png",
-    logoClass: "group-hover:scale-110",
-    tech: "PostgreSQL RLS, GraphPG, Nuxt, FHIR-Aligned Data Modeling",
-    links: [{ text: "Visit Platform", url: "https://innovi.care/" }],
-  },
-  {
-    title: "RetroAgile",
-    description:
-      "Continuous retrospectives, agent context-churn auditing, and spec-readiness scoring for engineering teams running AI coding agents.",
-    logo: "/images/tech/retroagile.svg",
-    logoClass: "group-hover:scale-110",
-    tech: "Agentic IDP, Spec-Readiness Linter, Git Telemetry, GraphPG",
-    links: [{ text: "Explore RetroAgile", url: "https://retroagile.com/" }],
-  },
-  {
-    title: "GraphPG",
-    description:
-      "Open-source Rust engine that derives unified GraphQL and OpenAPI 3.1 REST APIs directly from PostgreSQL catalogs in a single SQL statement.",
-    logo: "/images/tech/graphpg.svg",
-    logoClass: "group-hover:scale-110",
-    tech: "Rust, PostgreSQL 17/18, GraphQL, OpenAPI 3.1, Row-Level Security",
-    links: [{ text: "Read Docs", url: "https://graphpg.com/" }],
-  },
-  {
-    title: "n8n",
-    description:
-      "I actively contribute to the n8n ecosystem as a Technical Writer and creator of Agentic AI templates. My work focuses on making advanced AI automation accessible, providing the community with production-ready workflows that leverage the full potential of low-code orchestration.",
+      "I write for the n8n blog and publish agentic AI workflow templates you can use in your own automations.",
     logo: "/images/logos/N8n.io_idWtnk-fDo_1.png",
-    logoClass: "group-hover:scale-110",
-    tech: "Technical Writing, Automation, Agentic AI, Low-Code",
     links: [
-      { text: "Read Articles", url: "https://blog.n8n.io/author/mihai/" },
       {
-        text: "n8n Automation templates",
-        url: "https://n8n.io/creators/mihailtd/",
+        text: "Try n8n free",
+        url: "https://n8n.partnerlinks.io/ltd",
+        sponsored: true,
       },
+      { text: "My templates", url: "https://n8n.io/creators/mihailtd/" },
+      { text: "My articles", url: "https://blog.n8n.io/author/mihai/" },
+    ],
+  },
+  {
+    name: "Let's Talk Dev",
+    kind: "YouTube",
+    description:
+      "In-depth tutorials on software development, architecture, homelab, self-hosting and DevOps.",
+    logo: "/images/logo.png",
+    links: [
+      { text: "Watch the channel", url: "https://youtube.com/@letstalkdev" },
     ],
   },
 ];
+
+const profileLinks: { text: string; url: string; primary?: boolean }[] = [
+  { text: "YouTube", url: "https://youtube.com/@letstalkdev" },
+  { text: "dev.to", url: "https://dev.to/mihailtd" },
+  { text: "LinkedIn", url: "https://www.linkedin.com/in/mihai-farcas-ltd/" },
+  { text: "GitHub", url: "https://github.com/mihailtd" },
+  {
+    text: "Resume (PDF)",
+    url: "https://drive.google.com/file/d/1DoBEPMMXbafSET8aX67J-enLyofGhxjo/view?usp=sharing",
+  },
+  {
+    text: "Buy me a coffee",
+    url: "https://www.buymeacoffee.com/letstalkdev",
+    primary: true,
+  },
+];
+
+// The homepage is prerendered, so this runs at build time. If it ever comes
+// back empty the section is left out.
+const { data: latest } = await useAsyncData(
+  "home-latest-articles",
+  async () => {
+    const posts = await queryCollection("blog")
+      .order("date", "DESC")
+      .limit(3)
+      .all();
+    return posts.map((post) => ({
+      to: post.path,
+      title: post.title,
+      description: post.description,
+      cover: post.cover_image,
+      date: post.date,
+    }));
+  },
+);
 
 const clients = [
   {
@@ -698,7 +602,6 @@ const clients = [
     subtitle: "Healthcare application for radiologists (US)",
     logo: "/images/logos/medQ-Tagline-180px.png",
     tech: "FHIR, HL7, DICOM, SQL Server, JavaScript",
-    links: [],
   },
 ];
 
@@ -751,11 +654,3 @@ const topBooks = [
   },
 ];
 </script>
-
-<style scoped>
-.hero-bg {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0) 10%, rgba(9, 0, 37, 1) 80%),
-    url("/images/hero.webp");
-}
-</style>

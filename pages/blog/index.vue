@@ -1,263 +1,103 @@
 <template>
-  <main class="relative min-h-screen overflow-hidden pt-24 pb-16">
-    <!-- Background Ambient Glow -->
-    <div
-      class="pointer-events-none absolute top-0 left-0 -z-10 h-[500px] w-[500px] translate-x-[-50%] translate-y-[-20%] rounded-full bg-blue-600 opacity-20 blur-[120px]"
-    ></div>
-    <div
-      class="pointer-events-none absolute top-40 right-0 -z-10 h-[400px] w-[400px] translate-x-[20%] rounded-full bg-purple-600 opacity-10 blur-[100px]"
-    ></div>
+  <main class="page-glow relative min-h-screen overflow-hidden pt-28 pb-16">
+    <div class="mx-auto mb-10 max-w-6xl px-5">
+      <h1 class="text-4xl font-semibold text-yellow-100 md:text-5xl">Blog</h1>
+      <p class="mt-3 text-pretty text-gray-300 md:text-lg">
+        Software architecture, AI agents and development, from my own projects.
+      </p>
 
-    <!-- Header Section -->
-    <div class="mx-auto mb-12 max-w-7xl px-6">
       <div
-        class="flex flex-col justify-between gap-8 border-b border-white/10 pb-12 md:flex-row md:items-end"
+        class="mt-7 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
       >
-        <div class="max-w-2xl">
-          <h1
-            class="mb-6 text-5xl font-extrabold tracking-tight text-white md:text-7xl"
-          >
-            <span
-              class="bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
-              >Insights</span
-            >
-            & <br />
-            Thoughts
-          </h1>
-          <p class="text-xl leading-relaxed text-gray-400">
-            Exploring the frontiers of software architecture, AI agents, and
-            modern development practices.
-          </p>
-        </div>
-
-        <!-- Type Filter Toggles -->
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- All Insights Pill -->
+        <div
+          class="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Content type"
+        >
           <button
-            type="button"
-            class="rounded-full border px-4 py-2 text-xs font-medium backdrop-blur-xs transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-sm"
-            :class="
-              isAllTypesActive
-                ? 'border-blue-500/50 bg-blue-600/25 text-blue-200 shadow-[0_0_20px_rgba(37,99,235,0.25)] ring-1 ring-blue-500/30'
-                : 'border-white/10 bg-white/5 text-gray-400 hover:border-white/20 hover:bg-white/10 hover:text-white'
-            "
-            @click="clearTypeFilters"
-          >
-            All Insights
-            <span
-              class="ml-1.5 rounded-full px-1.5 py-0.5 text-xs font-bold"
-              :class="
-                isAllTypesActive
-                  ? 'bg-blue-500/30 text-white'
-                  : 'bg-white/10 text-gray-400'
-              "
-            >
-              {{ typeCounts.all ?? 0 }}
-            </span>
-          </button>
-
-          <!-- Individual Type Toggles -->
-          <button
-            v-for="type in individualTypes"
+            v-for="type in typeFilters"
             :key="type.value"
             type="button"
-            class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium backdrop-blur-xs transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-sm"
+            class="rounded-full border px-3.5 py-2 text-sm whitespace-nowrap transition active:scale-95 sm:px-4"
             :class="
-              isTypeSelected(type.value)
-                ? 'border-blue-500/50 bg-blue-600/25 text-blue-200 shadow-[0_0_20px_rgba(37,99,235,0.25)] ring-1 ring-blue-500/30'
-                : 'border-white/10 bg-white/5 text-gray-400 hover:border-white/20 hover:bg-white/10 hover:text-white'
+              isTypeActive(type.value)
+                ? 'border-yellow-100 bg-yellow-100 font-semibold text-slate-950'
+                : 'border-white/20 text-gray-300 hover:border-white/40 hover:text-white'
             "
-            :title="
-              isTypeSelected(type.value)
-                ? `Toggle off ${type.label}`
-                : `Filter by ${type.label}`
-            "
-            @click="toggleTypeFilter(type.value)"
+            :aria-pressed="isTypeActive(type.value)"
+            @click="setType(type.value)"
           >
-            <span
-              class="flex h-3.5 w-3.5 items-center justify-center rounded-full border text-[9px] transition-colors"
-              :class="
-                isTypeSelected(type.value)
-                  ? 'border-blue-400 bg-blue-500 text-white'
-                  : 'border-white/20 bg-white/5 text-transparent group-hover:border-white/40'
-              "
-            >
-              ✓
-            </span>
-            <span>{{ type.label }}</span>
-            <span
-              class="ml-0.5 rounded-full px-1.5 py-0.5 text-xs font-bold"
-              :class="
-                isTypeSelected(type.value)
-                  ? 'bg-blue-500/30 text-white'
-                  : 'bg-white/10 text-gray-400'
-              "
-            >
-              {{ typeCounts[type.value] ?? 0 }}
-            </span>
+            {{ type.label }} {{ typeCounts[type.value] ?? 0 }}
           </button>
         </div>
-      </div>
 
-      <!-- Search & Topics Bar -->
-      <div class="mt-8 space-y-4">
-        <!-- Search Input with live match badge & clear button -->
-        <div class="relative w-full">
-          <div class="relative flex items-center">
-            <!-- Search Icon -->
-            <div
-              class="pointer-events-none absolute left-4 flex items-center text-gray-400"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-            </div>
-
-            <!-- Input Element -->
+        <div class="flex gap-2.5">
+          <div class="relative flex-1 lg:w-72">
             <input
               v-model="searchInput"
-              type="text"
-              placeholder="Search by keyword, technology, tag, or title (e.g. docker, agent, architecture)..."
-              class="w-full rounded-2xl border border-white/10 bg-white/5 py-4 pr-28 pl-12 text-base text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 focus:border-blue-500/50 focus:bg-white/10 focus:ring-2 focus:ring-blue-500/20 focus:outline-hidden"
+              type="search"
+              aria-label="Search"
+              placeholder="Search"
+              class="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-white placeholder:text-gray-400 focus:border-yellow-100 focus:outline-hidden"
               @keydown.esc="clearSearch"
             />
-
-            <!-- Trailing Controls: Clear button and Results count -->
-            <div class="absolute right-4 flex items-center gap-2">
-              <button
-                v-if="searchInput"
-                type="button"
-                class="rounded-full p-1 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
-                title="Clear search"
-                @click="clearSearch"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-
-              <span
-                class="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-xs font-semibold text-gray-400"
-              >
-                {{ totalItems }} {{ totalItems === 1 ? "match" : "matches" }}
-              </span>
-            </div>
           </div>
-        </div>
-
-        <!-- Topics & Active Filter Details -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400">
-            <span class="font-medium text-gray-400">Filter by Topic:</span>
-
-            <!-- Active Selected Topic Tags (With X to dismiss) -->
-            <div
-              v-for="topic in selectedTopics"
-              :key="`active-${topic}`"
-              class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/25 px-3 py-1 font-semibold text-blue-200 shadow-xs transition-all"
-            >
-              <span>#{{ topic }}</span>
-              <button
-                type="button"
-                class="rounded-full p-0.5 text-blue-300 transition-colors hover:bg-blue-500/40 hover:text-white"
-                :title="`Remove #${topic} filter`"
-                @click="toggleTopic(topic)"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-3 w-3"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            <!-- Suggested popular topic tags (Clicking toggles on/off) -->
-            <button
-              v-for="topic in popularTopics"
-              :key="topic"
-              type="button"
-              class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 transition-all"
-              :class="
-                isTopicSelected(topic)
-                  ? 'border-blue-500/40 bg-blue-500/20 text-blue-200 ring-1 ring-blue-500/30'
-                  : 'border-white/5 bg-white/5 text-gray-400 hover:border-white/15 hover:bg-white/10 hover:text-white'
-              "
-              :title="
-                isTopicSelected(topic)
-                  ? `Toggle off #${topic}`
-                  : `Filter by #${topic}`
-              "
-              @click="toggleTopic(topic)"
-            >
-              <span
-                v-if="isTopicSelected(topic)"
-                class="text-[10px] text-blue-300"
-                >✓</span
-              >
-              <span>#{{ topic }}</span>
-            </button>
-          </div>
-
-          <!-- Reset Filters Shortcut -->
           <button
-            v-if="hasActiveFilters"
             type="button"
-            class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 transition-colors hover:text-blue-300 hover:underline"
-            @click="resetFilters"
+            class="rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-white transition-colors hover:border-white/40"
+            :aria-expanded="topicsOpen"
+            aria-controls="blog-topics"
+            @click="topicsOpen = !topicsOpen"
           >
-            <span>Reset all filters</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-3.5 w-3.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            Topics
           </button>
         </div>
       </div>
+
+      <Transition name="swap">
+        <div
+          v-show="topicsOpen || selectedTopics.length > 0"
+          id="blog-topics"
+          class="mt-4 flex flex-wrap items-center gap-2 text-sm"
+        >
+          <button
+            v-for="topic in visibleTopics"
+            :key="topic"
+            type="button"
+            class="rounded-full border px-3 py-1 transition active:scale-95"
+            :class="
+              isTopicSelected(topic)
+                ? 'border-yellow-100 text-yellow-100'
+                : 'border-white/15 text-gray-300 hover:border-white/40 hover:text-white'
+            "
+            :aria-pressed="isTopicSelected(topic)"
+            @click="toggleTopic(topic)"
+          >
+            {{ topic }}<span v-if="isTopicSelected(topic)"> ×</span>
+          </button>
+        </div>
+      </Transition>
+
+      <p
+        v-if="hasActiveFilters"
+        class="mt-4 flex gap-4 text-sm text-gray-400"
+        aria-live="polite"
+      >
+        <span
+          >{{ totalItems }} {{ totalItems === 1 ? "result" : "results" }}</span
+        >
+        <button
+          type="button"
+          class="text-blue-300 underline underline-offset-4 hover:text-blue-200"
+          @click="resetFilters"
+        >
+          Reset filters
+        </button>
+      </p>
     </div>
 
     <!-- Content Grid & Pagination -->
-    <div ref="contentGridRef" class="mx-auto max-w-7xl px-6">
+    <div ref="contentGridRef" class="mx-auto max-w-6xl px-5">
       <!-- Loading Skeleton -->
       <div
         v-if="pending"
@@ -271,120 +111,24 @@
       </div>
 
       <!-- Articles Grid -->
-      <div
+      <TransitionGroup
         v-else-if="paginatedArticles.length > 0"
-        class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+        name="list"
+        tag="div"
+        class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3"
       >
-        <NuxtLink
+        <ArticleCard
           v-for="article in paginatedArticles"
           :key="article.id"
           :to="`/blog/${article.path?.split('/').pop()}`"
-          class="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gray-900/40 backdrop-blur-xs transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/30 hover:bg-gray-800/60 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]"
-        >
-          <!-- Image -->
-          <!-- covers are 1200x630: the same ratio here shows them uncropped -->
-          <div class="relative aspect-[1200/630] w-full overflow-hidden">
-            <div
-              class="absolute inset-0 z-10 bg-linear-to-t from-gray-900 via-transparent to-transparent opacity-60"
-            ></div>
-            <NuxtImg
-              v-if="article.cover_image"
-              :src="article.cover_image"
-              :alt="article.title"
-              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              loading="lazy"
-            />
-            <div
-              v-else
-              class="flex h-full w-full items-center justify-center bg-white/5"
-            >
-              <span class="text-6xl">
-                {{
-                  article.type === "book_summary"
-                    ? "📚"
-                    : article.type === "tech_report"
-                      ? "⚡"
-                      : "📝"
-                }}
-              </span>
-            </div>
-
-            <!-- Floating Type & Status Badges -->
-            <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
-              <span
-                class="rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur-md"
-              >
-                {{ formatType(article.type) }}
-              </span>
-              <span
-                v-if="article.stage"
-                class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md"
-              >
-                <span
-                  class="h-1.5 w-1.5 rounded-full"
-                  :style="{
-                    backgroundColor: getRadarStatusMeta(
-                      article.decision ?? article.stage,
-                    ).color,
-                  }"
-                />
-                {{
-                  getRadarStatusMeta(article.decision ?? article.stage).label
-                }}
-              </span>
-            </div>
-          </div>
-
-          <!-- Content -->
-          <div class="flex flex-1 flex-col p-8">
-            <div class="mb-4 flex items-center gap-3 text-sm text-gray-400">
-              <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-              {{ formatDate(article.date) }}
-              <span v-if="article.author" class="text-xs text-gray-500">
-                • by {{ article.author }}
-              </span>
-            </div>
-
-            <h2
-              class="mb-3 text-2xl leading-tight font-bold text-white transition-colors group-hover:text-blue-200"
-            >
-              {{ article.title }}
-            </h2>
-
-            <p
-              class="mb-6 line-clamp-2 text-base leading-relaxed text-gray-400"
-            >
-              {{ article.description }}
-            </p>
-
-            <!-- Tags (Clickable for quick topic toggle) -->
-            <div
-              class="mt-auto flex flex-wrap gap-2 border-t border-white/5 pt-6"
-            >
-              <button
-                v-for="tag in article.tags?.slice(0, 3)"
-                :key="tag"
-                type="button"
-                class="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-xs font-medium transition-colors"
-                :class="
-                  isTopicSelected(tag)
-                    ? 'bg-blue-500/30 text-blue-200 ring-1 ring-blue-500/40'
-                    : 'bg-blue-500/10 text-blue-400/90 hover:bg-blue-500/20 hover:text-blue-300'
-                "
-                :title="
-                  isTopicSelected(tag)
-                    ? `Remove #${tag} filter`
-                    : `Filter by #${tag}`
-                "
-                @click.prevent.stop="toggleTopic(tag)"
-              >
-                <span v-if="isTopicSelected(tag)" class="text-[10px]">✓</span>
-                <span>#{{ tag }}</span>
-              </button>
-            </div>
-          </div>
-        </NuxtLink>
-      </div>
+          :title="article.title"
+          :description="article.description"
+          :cover="article.cover_image"
+          :date="article.date"
+          :meta="cardMeta(article)"
+          :title-on-cover="showsTitleOnCover(article)"
+        />
+      </TransitionGroup>
 
       <!-- Empty State -->
       <div v-else class="py-24 text-center">
@@ -645,10 +389,15 @@ watch(
   },
 );
 
-// URL Filter States (Multi-select toggles)
+// Without a type in the URL the page opens on articles. A search or a topic
+// covers everything, so links like /blog?topic=postgres also find tech reports.
 const selectedTypes = computed<string[]>(() => {
   const raw = route.query.type || route.query.types;
-  if (!raw) return [];
+  if (!raw) {
+    return selectedTopics.value.length > 0 || route.query.q
+      ? []
+      : ["blog_post"];
+  }
   const list = Array.isArray(raw)
     ? raw.flatMap((r) => (r ? String(r).split(",") : []))
     : String(raw).split(",");
@@ -659,9 +408,16 @@ const selectedTypes = computed<string[]>(() => {
     );
 });
 
-const isTypeSelected = (typeVal: string) => {
-  return selectedTypes.value.includes(typeVal);
-};
+const typeFilters = [...individualTypes, { label: "All", value: "all" }];
+
+const showsTitleOnCover = (item: ContentItem) =>
+  item.type === "blog_post" && Boolean(item.cover_image);
+
+const cardMeta = (item: ContentItem) =>
+  item.author ||
+  (item.stage ? getRadarStatusMeta(item.decision ?? item.stage).label : "");
+
+const topicsOpen = ref(false);
 
 const isAllTypesActive = computed(() => {
   return (
@@ -728,40 +484,23 @@ const popularTopics = computed(() => {
     .map(([tag]) => tag);
 });
 
-const hasActiveFilters = computed(
-  () =>
-    !isAllTypesActive.value ||
-    selectedTopics.value.length > 0 ||
-    Boolean(searchInput.value.trim()),
+// Selected topics stay visible even when they aren't among the popular ones
+const visibleTopics = computed(() =>
+  Array.from(new Set([...selectedTopics.value, ...popularTopics.value])),
 );
 
-// Toggle a content type on/off
-const toggleTypeFilter = (typeVal: string) => {
-  const query = { ...route.query };
-  const current = [...selectedTypes.value];
-  const idx = current.indexOf(typeVal);
-  if (idx >= 0) {
-    current.splice(idx, 1);
-  } else {
-    current.push(typeVal);
-  }
+const hasActiveFilters = computed(
+  () => selectedTopics.value.length > 0 || Boolean(searchInput.value.trim()),
+);
 
-  // If none or all selected, clear query param for clean URLs
-  if (current.length === 0 || current.length === individualTypes.length) {
-    delete query.type;
-    delete query.types;
-  } else {
-    query.type = current.join(",");
-    delete query.types;
-  }
-  delete query.page;
-  router.push({ query });
-};
+const isTypeActive = (value: string) =>
+  value === "all"
+    ? isAllTypesActive.value
+    : !isAllTypesActive.value && selectedTypes.value.includes(value);
 
-// Clear type filters (Select all)
-const clearTypeFilters = () => {
+const setType = (value: string) => {
   const query = { ...route.query };
-  delete query.type;
+  query.type = value;
   delete query.types;
   delete query.page;
   router.push({ query });
@@ -920,21 +659,6 @@ const goToPage = (page: number | string) => {
 };
 
 // Formatting Helpers
-const formatType = (type?: string) => {
-  if (type === "book_summary") return "Book Summary";
-  if (type === "tech_report") return "Tech Report";
-  return "Blog Post";
-};
-
-const formatDate = (date?: string) => {
-  if (!date) return "";
-  return new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
-
 useSeoMeta({
   title: computed(() => {
     if (searchInput.value.trim()) {

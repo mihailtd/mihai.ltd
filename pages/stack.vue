@@ -69,7 +69,7 @@
             secondary-href="/blog/n8n"
             secondary-text="Read Full Tech Report"
             logo="/images/tech/n8n.svg"
-            banner-image="/images/partners/n8n-banner.svg"
+            banner-image="/images/partners/n8n-banner-v2.svg"
             banner-caption="Visual Workflow Canvas • Native LangChain Agents • Model Context Protocol (MCP)"
             rating="5.0/5"
             :features="[
@@ -124,6 +124,29 @@
               with built-in AI authoring and interactive video learning.
             </p>
           </AffiliateCard>
+        </div>
+
+        <!-- Own company, so no affiliate label -->
+        <div
+          class="mt-8 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <h3 class="text-xl font-bold text-white">
+              Need help putting these together?
+            </h3>
+            <p class="mt-1 text-gray-300">
+              Innovi Pro is my own consultancy. I design, audit and build
+              systems with the tools on this page.
+            </p>
+          </div>
+          <a
+            href="https://innovi.pro"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary shrink-0 text-sm"
+          >
+            Visit Innovi Pro
+          </a>
         </div>
       </section>
 
