@@ -93,12 +93,19 @@
           <AffiliateCard
             name="LearnWorlds"
             tagline="All-in-One AI-Powered Course Platform & LMS"
-            badge="Community Perk"
-            perk="30-Day Extended Free Trial"
-            href="https://get.learnworlds.com/evbr2ynlzr52"
+            :badge="isOfferActive ? 'New Year Offer' : 'Community Perk'"
+            :perk="
+              isOfferActive ? offer.headline : '30-Day Extended Free Trial'
+            "
+            :offer="isOfferActive ? offer.terms : ''"
+            :href="learnWorldsUrl"
             cta-text="Claim 30-Day Free Trial"
             logo="/images/partners/learnworlds-logo.svg"
-            banner-image="/images/partners/learnworlds-banner.svg"
+            :banner-image="
+              isOfferActive
+                ? offer.banner
+                : '/images/partners/learnworlds-banner.svg'
+            "
             banner-caption="Interactive Academy Builder • Built-in AI • White-label Mobile Apps"
             rating="4.9/5"
             :features="[
@@ -321,6 +328,8 @@
 </template>
 
 <script setup lang="ts">
+const { offer, isOfferActive } = useLearnWorldsOffer();
+
 const searchQuery = ref("");
 const selectedCategory = ref("all");
 
@@ -364,7 +373,7 @@ const tools: ToolItem[] = [
     categoryLabel: "Course Platform & LMS",
     description:
       "All-in-one platform for creating and selling online courses with built-in AI course generator, interactive video quizzes, and white-label branding.",
-    url: "https://get.learnworlds.com/evbr2ynlzr52",
+    url: learnWorldsUrl,
     logo: "/images/partners/learnworlds-logo.svg",
     perk: "30-Day Free Trial",
     cta: "Start 30-Day Trial",

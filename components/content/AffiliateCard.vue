@@ -125,6 +125,14 @@
           </li>
         </ul>
 
+        <!-- Limited-time offer terms -->
+        <p
+          v-if="offer"
+          class="mt-6 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-4 text-sm leading-relaxed text-yellow-100"
+        >
+          {{ offer }}
+        </p>
+
         <!-- Action Row -->
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a
@@ -165,14 +173,20 @@
         v-if="bannerImage && !compact"
         class="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl lg:col-span-5"
       >
-        <div class="aspect-16/10 w-full overflow-hidden">
+        <!-- partner banners are 1200x628: the same ratio shows them uncropped -->
+        <a
+          :href="href"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="block aspect-[1200/628] w-full overflow-hidden"
+        >
           <img
             :src="bannerImage"
-            :alt="`${name} preview`"
+            :alt="ctaText || `Explore ${name}`"
             class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
             loading="lazy"
           />
-        </div>
+        </a>
         <div
           v-if="bannerCaption"
           class="border-t border-white/5 bg-black/40 px-3 py-2 text-center text-xs text-gray-400"
@@ -205,6 +219,7 @@ const props = withDefaults(
     description?: string;
     badge?: string;
     perk?: string;
+    offer?: string;
     href: string;
     ctaText?: string;
     secondaryHref?: string;
@@ -223,6 +238,7 @@ const props = withDefaults(
     description: "",
     badge: "Community Perk",
     perk: "",
+    offer: "",
     ctaText: "Start Free Trial",
     secondaryHref: "",
     secondaryText: "",

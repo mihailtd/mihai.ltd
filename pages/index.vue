@@ -88,6 +88,8 @@
       </div>
     </section>
 
+    <LearnWorldsTicket />
+
     <section class="px-5 pb-12">
       <h2
         class="px-5 py-12 text-4xl text-yellow-100 md:text-5xl lg:px-24 lg:text-6xl xl:px-36"
