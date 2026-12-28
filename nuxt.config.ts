@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -184,6 +185,16 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       autoSubfolderIndex: false,
+    },
+  },
+  hooks: {
+    // Wrap the Cloudflare handler so missing build files are never cached
+    "nitro:init"(nitro) {
+      if (!nitro.options.preset.startsWith("cloudflare")) return;
+      nitro.options.alias["#cloudflare-entry"] = nitro.options.entry;
+      nitro.options.entry = fileURLToPath(
+        new URL("./server/cloudflare/entry.ts", import.meta.url),
+      );
     },
   },
 });

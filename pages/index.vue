@@ -218,7 +218,15 @@
           target="_blank"
           rel="noopener"
           :class="link.primary ? 'btn-cream' : 'btn-outline'"
-          >{{ link.text }}</a
+          class="group gap-2.5"
+          ><img
+            :src="link.logo"
+            alt=""
+            width="22"
+            height="22"
+            loading="lazy"
+            class="size-5.5 object-contain transition-transform duration-300 ease-out group-hover:scale-120 group-hover:-rotate-6"
+          />{{ link.text }}</a
         >
       </div>
     </section>
@@ -528,18 +536,41 @@ const work: WorkItem[] = [
   },
 ];
 
-const profileLinks: { text: string; url: string; primary?: boolean }[] = [
-  { text: "YouTube", url: "https://youtube.com/@letstalkdev" },
-  { text: "dev.to", url: "https://dev.to/mihailtd" },
-  { text: "LinkedIn", url: "https://www.linkedin.com/in/mihai-farcas-ltd/" },
-  { text: "GitHub", url: "https://github.com/mihailtd" },
+const profileLinks: {
+  text: string;
+  url: string;
+  logo: string;
+  primary?: boolean;
+}[] = [
+  {
+    text: "YouTube",
+    url: "https://youtube.com/@letstalkdev",
+    logo: "/images/social/youtube.svg",
+  },
+  {
+    text: "dev.to",
+    url: "https://dev.to/mihailtd",
+    logo: "/images/social/dev-to.svg",
+  },
+  {
+    text: "LinkedIn",
+    url: "https://www.linkedin.com/in/mihai-farcas-ltd/",
+    logo: "/images/social/linkedin.svg",
+  },
+  {
+    text: "GitHub",
+    url: "https://github.com/mihailtd",
+    logo: "/images/social/github.svg",
+  },
   {
     text: "Resume (PDF)",
     url: "https://drive.google.com/file/d/1DoBEPMMXbafSET8aX67J-enLyofGhxjo/view?usp=sharing",
+    logo: "/images/pdf-file-svgrepo-com.svg",
   },
   {
     text: "Buy me a coffee",
     url: "https://www.buymeacoffee.com/letstalkdev",
+    logo: "/images/social/buy-me-a-coffee.svg",
     primary: true,
   },
 ];
@@ -582,7 +613,7 @@ const clients = [
   {
     title: "Kaiser Permanente",
     subtitle: "Patient portals, directories, patient resources (via Cognizant)",
-    logo: "/images/logos/Kaiser Permanente_idiIJ5r2lQ_1.png",
+    logo: "/images/logos/kaiser-permanente.png",
     tech: "Node.js, MongoDB, SQL Server, REST, OAuth, OpenAPI, GitLab CI/CD, Docker, Kubernetes, Splunk",
   },
   {

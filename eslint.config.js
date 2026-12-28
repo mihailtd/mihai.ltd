@@ -10,7 +10,7 @@ const tsStrict = typescriptEslint.configs["flat/strict-type-checked-only"].map(
       ...config.languageOptions,
       parserOptions: {
         ...config.languageOptions?.parserOptions,
-        project: ["./tsconfig.json"],
+        project: ["./tsconfig.json", "./server/tsconfig.json"],
         tsconfigRootDir: new URL(".", import.meta.url).pathname,
       },
     },
