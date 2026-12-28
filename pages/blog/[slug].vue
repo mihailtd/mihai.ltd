@@ -382,6 +382,14 @@ const { data: article } = await useAsyncData(
   },
 );
 
+// The template shows its own "not found" state, so only the status code and
+// the robots tag have to say that the page doesn't exist.
+if (!article.value) {
+  const event = useRequestEvent();
+  if (event) setResponseStatus(event, 404);
+  useSeoMeta({ robots: "noindex" });
+}
+
 // Radar snapshot panel — only relevant for tech_report entries. Resolves the
 // "rejected/on hold in favor of" link by looking up that item's own report.
 const { data: favorOfTarget } = await useAsyncData(
@@ -438,7 +446,7 @@ const publishedIso = computed(() =>
 );
 
 useSeoMeta({
-  title: () => article.value?.title || "Blog Post",
+  title: () => article.value?.title || "Article Not Found",
   description: () => article.value?.description,
   ogTitle: () => article.value?.title,
   ogDescription: () => article.value?.description,
