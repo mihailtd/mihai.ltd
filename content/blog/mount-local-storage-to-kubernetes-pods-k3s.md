@@ -266,7 +266,7 @@ The provisioner launches its cleanup helper and removes the folder from the host
 
 ---
 
-## Operational Caveats & Architectural Boundaries
+## Choosing the Right Workloads
 
 While local path storage delivers exceptional speed, engineers must weigh its architectural constraints before choosing it for multi-node production clusters:
 

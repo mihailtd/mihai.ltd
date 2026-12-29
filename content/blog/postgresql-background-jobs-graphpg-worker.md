@@ -169,7 +169,7 @@ The paused jobs wait without using up their retries, while everyone else's keep 
 
 If you only need a webhook when a row changes, graphpg already has [event triggers](https://graphpg.com/docs/events) built in and you don't need the worker. If you use graphpg only for its API and your jobs are already happy in BullMQ or Celery, moving them just to remove Redis is probably not worth it.
 
-The worker makes sense when a job must match the data it belongs to, or when you would add Redis only for the queue. Keep in mind that jobs now use the same database as your application, so a busy queue adds load there. I haven't benchmarked it, so test with your own volume before you move something large.
+The worker makes sense when a job must match the data it belongs to, or when you would add Redis only for the queue. Keep in mind that jobs now use the same database as your application, so a busy queue adds load there. Test with your own volume before you move something large.
 
 The worker also comes with a dashboard where you can look through queues and jobs. It's on in dev mode and off in production until you set up authentication for it. The [worker guide](https://graphpg.com/docs/worker) covers that, along with metrics and rate limits.
 

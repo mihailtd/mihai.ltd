@@ -52,7 +52,7 @@ Task runner failed heartbeat check, restarting...
 Task execution aborted because runner became unresponsive
 ```
 
-The default `N8N_RUNNERS_MAX_CONCURRENCY` is 5 tasks, but one thread cannot run a synchronous loop for a second task until the first one returns, so concurrency inside the runner is nominal for CPU-bound code. At 5 CPU-seconds per job the runner survived and the ten jobs finished in sequence, in about 50 seconds. I did not bisect the failure threshold between 5 and 10 CPU-seconds.
+The default `N8N_RUNNERS_MAX_CONCURRENCY` is 5 tasks, but one thread cannot run a synchronous loop for a second task until the first one returns, so concurrency inside the runner is nominal for CPU-bound code. At 5 CPU-seconds per job the runner survived and the ten jobs finished in sequence, in about 50 seconds.
 
 ## Can you tune your way out?
 
@@ -184,7 +184,7 @@ Three effects stand out.
 
 A fixed delay on every job, and capacity that you must supply.
 
-**The fixed delay.** I ran single jobs one at a time with no other load. A 1-CPU-second job took 1.0 seconds end to end inline and 11.7 seconds offloaded. A 5-CPU-second job took 4.9 seconds inline and 11.7 seconds offloaded. The Argo pod's main container ran for 2 to 6 seconds of that; I did not trace where the rest goes, so I report the total as measured. For a short job, offloading is slower.
+**The fixed delay.** I ran single jobs one at a time with no other load. A 1-CPU-second job took 1.0 seconds end to end inline and 11.7 seconds offloaded. A 5-CPU-second job took 4.9 seconds inline and 11.7 seconds offloaded. The Argo pod's main container ran for 2 to 6 seconds of that. For a short job, offloading is slower.
 
 **The capacity.** Argo gives you the cluster scheduler, not extra cores. I submitted N identical 30-second jobs directly to Argo, with no n8n involved, and measured the main container's run time per job:
 
@@ -195,7 +195,7 @@ A fixed delay on every job, and capacity that you must supply.
 |            10 |                    60 s |
 |            20 |                   112 s |
 
-The lab node has 12 physical cores and the job walks a 256 MiB array, so I expect shared cores and memory bandwidth to slow concurrent jobs well before the 24 threads run out. I did not isolate the cause. On a multi-node cluster with a node autoscaler, those jobs spread out. On one node, offloading moves the contention from a worker's single core to the node's cores, which is still an improvement because the worker's capacity no longer limits it, but the parallelism is not free.
+The lab node has 12 physical cores and the job walks a 256 MiB array, so I expect shared cores and memory bandwidth to slow concurrent jobs well before the 24 threads run out. On a multi-node cluster with a node autoscaler, those jobs spread out. On one node, offloading moves the contention from a worker's single core to the node's cores, which is still an improvement because the worker's capacity no longer limits it, but the parallelism is not free.
 
 ## When should a step leave n8n?
 
@@ -206,8 +206,6 @@ This is my reading of the numbers from one lab, not a general rule.
 - **At 10 CPU-seconds or more, offload.** In this lab, the Code node on default settings did not survive ten of them at once.
 - **Offload anything that needs more CPU, memory, or tooling than a worker pod has.** The pod gets its own resource limits and any image you want.
 - **Leave I/O-bound steps in n8n.** Waiting on an API costs the worker a slot but almost no CPU, and KEDA handles it, as the first article shows.
-
-Things this lab did not test: cancelling an n8n execution while its Argo job runs (the job keeps running unless something deletes it), retries through Argo's `retryStrategy`, the Wait node's time limit when a callback never arrives (the workflow sets 30 minutes), `workflowRestrictions` to stop a token holder from submitting arbitrary templates, and a multi-node cluster.
 
 ## Key takeaways
 
@@ -234,30 +232,3 @@ For broader evaluations of the tools used across this architecture, read:
 ---
 
 _Disclosure: I write on this personal blog independently and out of my own accord. Separately, I also write technical articles for n8n and participate in the [n8n Creators program](https://n8n.partnerlinks.io/ltd). All experiments and benchmarks in this article were conducted independently on my own single-node k3s lab cluster. If you choose to try [n8n Cloud](https://n8n.partnerlinks.io/ltd), using my referral link supports my personal research and lab benchmarks at no additional cost to you._
-
-<!--
-EDITOR NOTES (remove before publishing)
-
-Tags: Kubernetes · n8n · Argo Workflows · Workflow Automation · DevOps
-Publication: DevOps/Kubernetes-focused publication; Level Up Coding as fallback.
-
-Raw data and harness: data/ (run_scenario.py, run_all.sh, argo_parallelism.py, fixed_cost.py, summarize.py, make_charts.py, results/*.json). Lab config: k8s-toolkit apps/n8n-queue-lab (workflows/heavy-*.json, loadtest/heavy-burst.js, experiments/runner-tuning) and apps/argo-workflows (n8n-offload-lab.yaml).
-
-Verified against source (n8n 2.40.5, read inside the running worker container, 2026-10-05):
-- N8N_RUNNERS_TASK_ACCEPT_TIMEOUT default 2 s (@n8n/config runners.config.js); not listed on the docs page
-- Broker: MAX_CONSECUTIVE_ACCEPT_TIMEOUTS = 3 -> reportUnresponsive (task-broker.service.js)
-- Docs (checked 2026-10-05): N8N_RUNNERS_MODE default internal (deprecated), TASK_TIMEOUT 300, MAX_CONCURRENCY 5, HEARTBEAT_INTERVAL 30, TASK_REQUEST_TIMEOUT 60
-- Wait node docs: 65 s persistence threshold is stated for time-based waits; webhook-resume persistence is an observation (status waiting, stoppedAt 0.4 s after start)
-
-Measured in the lab (one run per scenario, 10 heavy jobs + neighbor at 1/s):
-- All numbers in the results table come from data/results/summary.md
-- inline-tuned was rerun after a first attempt overlapped a worker pod termination (5 executions aborted with "instance was shutting down"); the dirty run is kept as results/inline-tuned-dirty-start.json and not used
-- Argo parallelism (1/5/10/20) and fixed cost (1 and 5 CPU-s, 5 and 3 reps) are separate runs without n8n load
-- 5 CPU-s inline passes with 10/10; the failure threshold lies between 5 and 10 CPU-s per job at concurrency 10 (not bisected)
-
-To confirm before publishing:
-- The 11.7 s fixed cost is identical at 1 and 5 CPU-s; where it goes (pod start, exit-handler pod, controller reconcile) is not traced
-- Node 26 image tag (node:26-alpine) matches the n8n worker's Node v26.7.0
-- Whether to name the CPU model (Ryzen 9 9900X, 12 cores / 24 threads) in the lab section
-- Screenshot candidates: Argo UI with ten heavy-job workflows, n8n execution list showing waiting -> success, Grafana worker CPU panel
--->

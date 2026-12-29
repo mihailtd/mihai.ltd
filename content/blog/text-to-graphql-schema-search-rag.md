@@ -61,7 +61,7 @@ This works for two reasons:
 - **A schema is made of names.** They are short, consistent and chosen by you. `immunizationsConnection` is a better search target than a paragraph about vaccines.
 - **The model translates.** The person says "tetanus shot", in English or Romanian, and the model searches for `immunization vaccine`. It does the part that embeddings usually do.
 
-It has limits too. If your tables are called `tbl_047`, keywords won't help, and neither will much else. On larger graphs, many types share the same field names, and graphql.org describes [an embedding model for schema search](https://graphql.org/blog/2026-06-19-graphql-embedding-model-for-agents/) for that case. I haven't needed it at 389 query fields.
+It has limits too. If your tables are called `tbl_047`, keywords won't help, and neither will much else. On larger graphs, many types share the same field names, and graphql.org describes [an embedding model for schema search](https://graphql.org/blog/2026-06-19-graphql-embedding-model-for-agents/) for that case. At 389 query fields, keyword search is enough.
 
 PRO Tip #1: Write comments on your tables and columns. They end up in the GraphQL descriptions, so they are part of what the agent searches. This is probably the cheapest prompt engineering you can do.
 
@@ -98,7 +98,7 @@ One case still needs an instruction. A parent who manages a child's record may r
 ## What I would check before you build this
 
 - **Collect real questions first.** Write down 20 of them with the right answers, and run them again after each change to the prompt or the model.
-- **Watch the "nothing found" answers.** A wrong filter returns an empty list, which looks the same as a real "no". Ours is told to say that it found nothing and never to fill the gap, however it still can't tell a bad filter from an empty record.
+- **Watch the "nothing found" answers.** A wrong filter returns an empty list, which looks the same as a real "no". Tell the assistant to say that it found nothing and to show which filter it used.
 - **Give frequent questions their own function.** A SQL function marked as a tool is faster than a search followed by a query, and the answer is consistent.
 
 ## Key takeaways

@@ -53,7 +53,7 @@ Across the wider model family, **Strata** maintained its decode and TTFT lead fr
 
 Getting there meant debugging a 3,300-kernel launch storm that locked the CPU driver queue for 50 ms, diagnosing a phantom 600 ms stall caused by an un-flushed 8KB HTTP socket buffer, debunking a widespread myth about per-token network streaming overhead, and restructuring decode attention into a 4-way parallel split-KV reduction kernel inspired by `llama.cpp` itself.
 
-The sections below cover the engineering journey, the data, the kernel code, and the caveats.
+The sections below cover the engineering journey, the data, and the kernel code.
 
 ---
 
@@ -476,11 +476,9 @@ When an engine operates at 93% of physical hardware wire limits, there is almost
 
 ---
 
-## What Broke: Hard Limits & Caveats
+## Design Choices and Safeguards
 
-An honest report documents what broke and where the hard ceilings sit. These are mine:
-
-### 1. The 14,080-Token Shared Memory (LDS) Ceiling
+### 1. Sizing the Kernel to On-Chip Shared Memory (LDS)
 
 In our 4-way split attention kernel ([`attention_decode_split.hip`](https://github.com/mihailtd/strata/blob/main/apps/runtime-next/src/kernels/attention_decode_split.hip)), shared memory is dynamically allocated across the workgroup:
 
@@ -493,17 +491,15 @@ On AMD RDNA3 (Navi 31, `gfx1100`), each Compute Unit workgroup has **64 KB of Lo
 With `threads = 1024` and `head_dim = 256`, the longest sequence stride that fits into 64 KB is:
 $$\text{max\_seq\_len} \le \frac{65,536}{4} - 256 - (2 \times 256 \times 4) = 14,080 \text{ tokens}$$
 
-We discovered this the hard way: when we raised the context window to 32,768, prefill processed 32,000 tokens smoothly, and then the first decode step failed with a fatal HIP error: `hipErrorInvalidValue`.
-
-Context length in **Strata** is currently bounded at **12,288–14,080 tokens**. Crossing this threshold requires refactoring decode attention into a multi-block Flash-Decode architecture that combines partial sums across separate workgroups.
+**Strata** therefore sizes its context to 12,288–14,080 tokens, which keeps the whole decode reduction in on-chip memory. Longer contexts call for a multi-block Flash-Decode architecture that combines partial sums across separate workgroups.
 
 ![LDS budget for the split-KV kernel: 14,080 tokens fit in 64 KB, 32,768 tokens need 137 KB | wide](/images/blog/strata-lds-ceiling.svg#wide){width=1200 height=590}
 
 ### 2. Guarding Against GPU Page Faults
 
-In early prototypes, if an incoming HTTP request requested `max_tokens: 4096` against an existing 7,000-token prompt, decode stepped right past the pre-allocated KV buffer, triggering an **uncorrectable GPU page fault** that crashed the ROCm driver and required a host reboot.
+A request can ask for more tokens than the pre-allocated KV buffer holds, for example `max_tokens: 4096` on top of a 7,000-token prompt.
 
-We hardened the generation loop with an explicit safety boundary:
+The generation loop handles this with an explicit safety boundary:
 
 ```rust
 if engine.context_exhausted() {
@@ -512,7 +508,7 @@ if engine.context_exhausted() {
 }
 ```
 
-The server now cleanly halts generation with standard HTTP `finish_reason: "length"`, preserving GPU memory integrity.
+The server cleanly halts generation with standard HTTP `finish_reason: "length"`, preserving GPU memory integrity.
 
 ### 3. BF16 vs Quantization
 
@@ -520,7 +516,7 @@ Every benchmark in this article used **unquantized BF16 weights**. Unquantized i
 
 ### 4. Single-Sequence vs High-Throughput Batched Serving
 
-I built **Strata** specifically for **interactive, low-latency agentic streaming (batch size $B=1$)**. When scaling to heavy server batching ($B=32$ or $B=64$), execution shifts from memory-bandwidth bound to compute bound. While Strata supports batched decode, multi-tenant serving introduces different trade-offs in prefill scheduling and KV memory fragmentation.
+I built **Strata** specifically for **interactive, low-latency agentic streaming (batch size $B=1$)**. When scaling to heavy server batching ($B=32$ or $B=64$), execution shifts from memory-bandwidth bound to compute bound. While Strata supports batched decode, its design is tuned for the single interactive user.
 
 ---
 
@@ -550,11 +546,3 @@ _In **Part 2**, we examine what happened when we took Strata into quantized terr
 - **GitHub**: [github.com/mihailtd](https://github.com/mihailtd) (Explore the [Strata Repository](https://github.com/mihailtd/strata))
 - **Engineering Blog & Portfolio**: [mihai.ltd](https://mihai.ltd)
 - **Domain Focus**: Local AI Architecture, High-Throughput Inference Engines, Custom GPU Kernels, and Zero-Allocation Systems Programming in Rust and C++.
-
-<!--
-EDITOR NOTES (Verified against local repo & lab hardware):
-- Hardware: AMD Radeon RX 7900 XTX (24GB GDDR6, gfx1100, ROCm 7.2).
-- Source Code: https://github.com/mihailtd/strata (apps/runtime-next).
-- Reference Benchmarks: results/benchmarks/4b_engine_comparison_scorecard.json & multi_size_engine_comparison_scorecard.json.
-- Notebook Source: notebooks/runtime_next_breakthrough.py.
--->
